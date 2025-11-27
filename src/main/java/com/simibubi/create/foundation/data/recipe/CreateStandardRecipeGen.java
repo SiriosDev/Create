@@ -20,6 +20,9 @@ import java.util.function.UnaryOperator;
 
 import javax.annotation.ParametersAreNonnullByDefault;
 
+import net.neoforged.neoforge.common.conditions.NotCondition;
+import net.neoforged.neoforge.common.conditions.TagEmptyCondition;
+
 import org.jetbrains.annotations.Nullable;
 
 import com.google.common.base.Supplier;
@@ -1387,6 +1390,7 @@ public final class CreateStandardRecipeGen extends BaseRecipeProvider {
 
 		UA_TREE_FERTILIZER = create(AllItems.TREE_FERTILIZER::get).returns(2)
 			.unlockedBy(() -> Items.BONE_MEAL)
+			.withCondition(new NotCondition(new TagEmptyCondition(AllItemTags.UA_CORAL.tag)))
 			.whenModLoaded(Mods.UA.getId())
 			.viaShapeless(b -> b.requires(Ingredient.of(ItemTags.SMALL_FLOWERS), 2)
 				.requires(AllItemTags.UA_CORAL.tag)
