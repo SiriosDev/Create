@@ -32,6 +32,9 @@ import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Blocks;
 
 import net.neoforged.neoforge.common.Tags;
+import net.neoforged.neoforge.common.conditions.ItemExistsCondition;
+import net.neoforged.neoforge.common.conditions.NotCondition;
+import net.neoforged.neoforge.common.conditions.TagEmptyCondition;
 
 /**
  * Create's own Data Generation for Crushing recipes
@@ -204,6 +207,7 @@ public final class CreateCrushingRecipeGen extends CrushingRecipeGen {
 		.output(.25f, Mods.BWG, "ametrine_gems", 1)
 		.output(.75f, AllItems.EXP_NUGGET.get(), 1)
 		.output(.125f, Mods.BWG, "cobbled_ether_stone", 1)
+		.withCondition(new NotCondition(new TagEmptyCondition(AllItemTags.AMETRINE_ORES.tag)))
 		.whenModLoaded(Mods.BWG.getId())),
 
 	BWG_ANTHRACITE_ORE = create(Mods.BWG.recipeId("anthracite_ore"), b -> b.duration(150)
@@ -212,6 +216,7 @@ public final class CreateCrushingRecipeGen extends CrushingRecipeGen {
 		.output(.5f, Mods.BWG, "anthracite", 1)
 		.output(.75f, AllItems.EXP_NUGGET.get(), 1)
 		.output(.125f, Mods.BWG, "brimstone", 1)
+		.withCondition(new NotCondition(new TagEmptyCondition(AllItemTags.ANTHRACITE_ORES.tag)))
 		.whenModLoaded(Mods.BWG.getId())),
 
 	BWG_BLUE_GOLD_ORE = create(Mods.BWG.recipeId("blue_nether_gold_ore"), b -> b.duration(350)
@@ -219,6 +224,7 @@ public final class CreateCrushingRecipeGen extends CrushingRecipeGen {
 		.output(1f, Items.GOLD_NUGGET, 18)
 		.output(.75f, AllItems.EXP_NUGGET.get(), 1)
 		.output(.125f, Mods.BWG, "blue_netherrack", 1)
+		.withCondition(new ItemExistsCondition(Mods.BWG.getId(), "blue_nether_gold_ore"))
 		.whenModLoaded(Mods.BWG.getId())),
 
 	BWG_BLUE_QUARTZ_ORE = create(Mods.BWG.recipeId("blue_nether_quartz_ore"), b -> b.duration(350)
@@ -227,6 +233,7 @@ public final class CreateCrushingRecipeGen extends CrushingRecipeGen {
 		.output(.25f, Items.QUARTZ, 1)
 		.output(.75f, AllItems.EXP_NUGGET.get(), 1)
 		.output(.125f, Mods.BWG, "blue_netherrack", 1)
+		.withCondition(new ItemExistsCondition(Mods.BWG.getId(), "blue_nether_quartz_ore"))
 		.whenModLoaded(Mods.BWG.getId())),
 
 	BWG_BRIMSTONE_GOLD_ORE = create(Mods.BWG.recipeId("brimstone_nether_gold_ore"), b -> b.duration(350)
@@ -234,6 +241,7 @@ public final class CreateCrushingRecipeGen extends CrushingRecipeGen {
 		.output(1f, Items.GOLD_NUGGET, 18)
 		.output(.75f, AllItems.EXP_NUGGET.get(), 1)
 		.output(.125f, Mods.BWG, "brimstone", 1)
+		.withCondition(new ItemExistsCondition(Mods.BWG.getId(), "brimstone_nether_gold_ore"))
 		.whenModLoaded(Mods.BWG.getId())),
 
 	BWG_BRIMSTONE_QUARTZ_ORE = create(Mods.BWG.recipeId("brimstone_nether_quartz_ore"), b -> b.duration(350)
@@ -242,6 +250,7 @@ public final class CreateCrushingRecipeGen extends CrushingRecipeGen {
 		.output(.25f, Items.QUARTZ, 1)
 		.output(.75f, AllItems.EXP_NUGGET.get(), 1)
 		.output(.125f, Mods.BWG, "brimstone", 1)
+		.withCondition(new ItemExistsCondition(Mods.BWG.getId(), "brimstone_nether_quartz_ore"))
 		.whenModLoaded(Mods.BWG.getId())),
 
 	BWG_REDSTONE_ORE = create(Mods.BWG.recipeId("cryptic_redstone_ore"), b -> b.duration(250)
@@ -250,6 +259,7 @@ public final class CreateCrushingRecipeGen extends CrushingRecipeGen {
 		.output(.5f, Items.REDSTONE, 1)
 		.output(.75f, AllItems.EXP_NUGGET.get(), 1)
 		.output(.125f, Mods.BWG, "cryptic_stone", 1)
+		.withCondition(new ItemExistsCondition(Mods.BWG.getId(), "cryptic_redstone_ore"))
 		.whenModLoaded(Mods.BWG.getId())),
 
 	BWG_EMERALDITE_ORE = create(Mods.BWG.recipeId("emeraldite_ore"), b -> b.duration(500)
@@ -258,6 +268,7 @@ public final class CreateCrushingRecipeGen extends CrushingRecipeGen {
 		.output(.25f, Mods.BWG, "emeraldite_shards", 1)
 		.output(.75f, AllItems.EXP_NUGGET.get(), 1)
 		.output(.125f, Mods.BWG, "scoria_cobblestone", 1)
+		.withCondition(new NotCondition(new TagEmptyCondition(AllItemTags.EMERALDITE_ORES.tag)))
 		.whenModLoaded(Mods.BWG.getId())),
 
 	BWG_LIGNITE_ORE = create(Mods.BWG.recipeId("lignite_ore"), b -> b.duration(300)
@@ -266,6 +277,7 @@ public final class CreateCrushingRecipeGen extends CrushingRecipeGen {
 		.output(.5f, Mods.BWG, "lignite", 2)
 		.output(.75f, AllItems.EXP_NUGGET.get(), 1)
 		.output(.125f, Mods.BWG, "cobbled_ether_stone", 1)
+		.withCondition(new NotCondition(new TagEmptyCondition(AllItemTags.LIGNITE_ORES.tag)))
 		.whenModLoaded(Mods.BWG.getId())),
 
 	BWG_NETHERRACK_ORE = create(Mods.BWG.recipeId("pervaded_netherrack"), b -> b.duration(150)
@@ -274,11 +286,13 @@ public final class CreateCrushingRecipeGen extends CrushingRecipeGen {
 		.output(.5f, Items.GLOWSTONE, 1)
 		.output(.75f, AllItems.EXP_NUGGET.get(), 1)
 		.output(.125f, Items.NETHERRACK, 1)
+		.withCondition(new NotCondition(new TagEmptyCondition(AllItemTags.EMERALDITE_ORES.tag)))
 		.whenModLoaded(Mods.BWG.getId())),
 
 	BWG_RED_ROCK_ORE = create(Mods.BWG.recipeId("red_rock"), b -> b.duration(150)
 		.require(Mods.BWG, "red_rock")
 		.output(1f, Items.RED_SAND, 1)
+		.withCondition(new ItemExistsCondition(Mods.BWG.getId(), "red_rock"))
 		.whenModLoaded(Mods.BWG.getId())),
 
 	// Druidcraft
